@@ -1,73 +1,124 @@
-# Curso AWS Cloud - Notebooks
+# Curso AWS Cloud Computing
 
-Curso práctico de computación en la nube con AWS, diseñado para enseñar desde conceptos fundamentales hasta implementaciones avanzadas usando Jupyter Notebooks interactivos.
+Curso práctico de computación en la nube con Amazon Web Services. Aprenderás desde los fundamentos teóricos hasta implementaciones reales usando Jupyter Notebooks interactivos que puedes ejecutar paso a paso.
 
-## Estructura del Curso
+---
 
-### Módulo 1: Fundamentos Teóricos
-| Notebook | Tema | Tipo |
-|----------|------|------|
-| `01_computacion_en_la_nube_teoria.ipynb` | Tipos de nube, Modelos de servicio, Seguridad cloud | Teórico + Visualizaciones |
+## Cómo usar este repositorio
 
-### Módulo 2: AWS Práctico
-| Notebook | Tema | Servicios AWS |
-|----------|------|---------------|
-| `02_1_introduccion_cloud_aws.ipynb` | Configuración, regiones, AZs | IAM, STS |
-| `02_2_servidores_virtuales_ec2.ipynb` | Instancias, Security Groups, ciclo de vida | EC2, VPC, CloudWatch |
-| `02_3_almacenamiento_s3.ipynb` | Buckets, objetos, versionado, lifecycle | S3 |
-| `02_4_dynamodb_lambda_fargate.ipynb` | NoSQL, serverless, containers | DynamoDB, Lambda, Fargate |
-| `02_5_s3_sqs_sns_eventbridge_lambda.ipynb` | Mensajería, eventos, pipelines | SQS, SNS, EventBridge, Lambda |
-| `02_6_apis_rest_sagemaker.ipynb` | APIs REST, Machine Learning | API Gateway, SageMaker |
-| `02_7_iot_core_langchain.ipynb` | IoT, LLMs, AI generativa | IoT Core, Bedrock, LangChain |
-
-## Prerequisitos
-
-- Python 3.8+
-- Cuenta de AWS (Free Tier o AWS Academy)
-- AWS CLI configurado (`aws configure`)
-
-## Instalación
+### 1. Clona el repositorio
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/dianisay/aws-cloud-course.git
 cd aws-cloud-course
-pip install -r requirements.txt
 ```
 
-## Configuración de AWS
+### 2. Configura tu ambiente
 
-```bash
-# Instalar AWS CLI
-# https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html
+Sigue la guía completa en [SETUP.md](SETUP.md) para:
+- Instalar Python y dependencias
+- Crear tu cuenta de AWS
+- Configurar credenciales
+- Verificar que todo funciona
 
-# Configurar credenciales
-aws configure
-# AWS Access Key ID: <tu-key>
-# AWS Secret Access Key: <tu-secret>
-# Default region name: us-east-1
-# Default output format: json
-```
+### 3. Sigue el orden de los notebooks
 
-## Uso
+Los notebooks están numerados. Empieza por el `01` y avanza secuencialmente.
 
 ```bash
 cd notebooks
 jupyter notebook
 ```
 
-Cada notebook sigue la estructura:
-1. Explicación teórica con diagramas
-2. Código ejecutable paso a paso
-3. Sección de Cleanup (eliminar recursos)
-4. Ejercicio práctico
+---
+
+## Estructura del Curso
+
+```
+aws-cloud-course/
+├── README.md              ← Estás aquí
+├── SETUP.md               ← Guía de instalación paso a paso
+├── GUIA_ESTUDIANTE.md     ← Cómo aprender con este material
+├── requirements.txt       ← Dependencias Python
+├── .gitignore
+└── notebooks/
+    ├── 01_computacion_en_la_nube_teoria.ipynb
+    ├── 02_1_introduccion_cloud_aws.ipynb
+    ├── 02_2_servidores_virtuales_ec2.ipynb
+    ├── 02_3_almacenamiento_s3.ipynb
+    ├── 02_4_dynamodb_lambda_fargate.ipynb
+    ├── 02_5_s3_sqs_sns_eventbridge_lambda.ipynb
+    ├── 02_6_apis_rest_sagemaker.ipynb
+    └── 02_7_iot_core_langchain.ipynb
+```
+
+### Mapa del curso
+
+| # | Notebook | Qué aprenderás | Duración estimada |
+|---|----------|----------------|-------------------|
+| 1 | Computación en la Nube (Teoría) | Tipos de nube, IaaS/PaaS/SaaS, seguridad cloud | 1.5 hrs |
+| 2.1 | Introducción a AWS | Configurar boto3, regiones, AZs, servicios | 1 hr |
+| 2.2 | Servidores Virtuales EC2 | Lanzar instancias, security groups, monitoreo | 2 hrs |
+| 2.3 | Almacenamiento S3 | Buckets, objetos, presigned URLs, versionado | 1.5 hrs |
+| 2.4 | DynamoDB + Lambda + Fargate | Base de datos NoSQL, funciones serverless | 2 hrs |
+| 2.5 | SQS + SNS + EventBridge | Mensajería, eventos, pipelines event-driven | 2 hrs |
+| 2.6 | APIs REST + SageMaker | Crear APIs, entrenar modelos de ML | 2.5 hrs |
+| 2.7 | IoT Core + LangChain | Dispositivos IoT, LLMs con IA generativa | 2 hrs |
+
+**Tiempo total estimado: ~14.5 horas**
+
+---
+
+## Temas complementarios (fuera de notebooks)
+
+Algunos temas se aprenden mejor fuera de Jupyter:
+
+| Tema | Por qué no en notebook | Recurso recomendado |
+|------|------------------------|---------------------|
+| VPCs y Networking | La configuración es visual y compleja | Practicar en la consola AWS + Terraform |
+| Seguridad y Compliance | Requiere ver dashboards y políticas IAM | Demos en la consola + AWS Security Hub |
+| Fargate (deploy completo) | El ciclo de build/push/deploy es largo | Seguir el workshop oficial de ECS |
+
+---
+
+## Reglas de oro
+
+1. **Ejecuta las celdas en orden** - Cada celda depende de la anterior
+2. **SIEMPRE ejecuta Cleanup** - Si no lo haces, te van a cobrar
+3. **No tengas miedo de romper cosas** - Para eso existe el Cleanup
+4. **Lee los errores** - Son parte del aprendizaje
+5. **Haz los ejercicios** - No solo leas, escribe código
+
+---
 
 ## Costos
 
-- La mayoría de labs caben en **AWS Free Tier**
-- Los notebooks de SageMaker y Bedrock pueden generar costos adicionales
-- **SIEMPRE ejecuta la sección de Cleanup** al finalizar cada notebook
-- Considera usar AWS Academy Learner Labs para entornos sandbox
+| Servicio | Costo en Free Tier | Precaución |
+|----------|-------------------|------------|
+| EC2 (t3.micro) | 750 hrs/mes gratis (12 meses) | Siempre terminar instancias |
+| S3 | 5 GB gratis | Eliminar buckets al terminar |
+| Lambda | 1M requests/mes gratis | Sin preocupación |
+| DynamoDB | 25 GB gratis | Sin preocupación |
+| SQS/SNS | Tier gratuito generoso | Sin preocupación |
+| SageMaker | ml.t2.medium limitado | **Eliminar endpoints inmediatamente** |
+| Bedrock | Pay-per-token | ~$0.01-0.05 por lab |
 
-## Autor
+**Si usas AWS Academy Learner Labs**: No te preocupes por costos, tienes créditos y la cuenta se limpia automáticamente.
 
-Curso de AWS Cloud Computing
+---
+
+## Problemas comunes
+
+| Error | Solución |
+|-------|----------|
+| `NoCredentialsError` | Ejecuta `aws configure` |
+| `AccessDeniedException` | Tu usuario IAM no tiene permisos suficientes |
+| `ResourceNotFoundException` | El recurso no existe (¿ejecutaste las celdas anteriores?) |
+| `BucketAlreadyExists` | Los nombres de bucket son globales, cambia el nombre |
+| Bedrock no responde | Habilita el modelo en Console → Bedrock → Model Access |
+
+---
+
+## Contacto
+
+Si tienes dudas sobre el material, abre un Issue en este repositorio.
