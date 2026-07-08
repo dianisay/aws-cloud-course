@@ -69,15 +69,15 @@ aws-cloud-course/
 
 ---
 
-## Temas complementarios (fuera de notebooks)
+## Temas complementarios (guías dedicadas)
 
-Algunos temas se aprenden mejor fuera de Jupyter:
+Algunos temas se aprenden mejor fuera de Jupyter. Cada uno tiene su propia guía con instrucciones paso a paso:
 
-| Tema | Por qué no en notebook | Recurso recomendado |
-|------|------------------------|---------------------|
-| VPCs y Networking | La configuración es visual y compleja | Practicar en la consola AWS + Terraform |
-| Seguridad y Compliance | Requiere ver dashboards y políticas IAM | Demos en la consola + AWS Security Hub |
-| Fargate (deploy completo) | El ciclo de build/push/deploy es largo | Seguir el workshop oficial de ECS |
+| Tema | Guía | Contenido |
+|------|------|-----------|
+| VPCs y Networking | [GUIA_VPC_NETWORKING.md](GUIA_VPC_NETWORKING.md) | Crear VPCs, subnets, route tables, peering, Security Groups vs NACLs, Terraform |
+| Seguridad y Compliance | [GUIA_SEGURIDAD_COMPLIANCE.md](GUIA_SEGURIDAD_COMPLIANCE.md) | IAM, MFA, CloudTrail, Security Hub, GuardDuty, KMS, AWS Config |
+| Fargate (ECS) | [GUIA_FARGATE_ECS.md](GUIA_FARGATE_ECS.md) | Docker, ECR, Task Definitions, Services, ALB, Auto Scaling, rolling deploys |
 
 ---
 
